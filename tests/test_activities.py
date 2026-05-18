@@ -9,6 +9,20 @@ def test_get_activities_returns_data(client):
     assert "participants" in data["Chess Club"]
 
 
+def test_get_activities_includes_manga_maniacs(client):
+    response = client.get("/activities")
+
+    assert response.status_code == 200
+
+    data = response.json()
+    assert "Manga Maniacs" in data
+    assert data["Manga Maniacs"]["description"] == (
+        "Explore the fantastic stories of the most interesting characters from Japanese Manga (graphic novels)."
+    )
+    assert data["Manga Maniacs"]["schedule"] == "Tuesdays at 7pm"
+    assert data["Manga Maniacs"]["max_participants"] == 15
+
+
 def test_signup_success_adds_participant(client):
     email = "new.student@mergington.edu"
 
