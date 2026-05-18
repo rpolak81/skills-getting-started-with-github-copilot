@@ -77,6 +77,12 @@ activities = {
         "schedule": "Wednesdays, 4:00 PM - 5:00 PM",
         "max_participants": 20,
         "participants": ["chloe@mergington.edu", "benjamin@mergington.edu"]
+    },
+    "Manga Maniacs": {
+        "description": "Explore the fantastic stories of the most interesting characters from Japanese Manga (graphic novels).",
+        "schedule": "Tuesdays at 7pm",
+        "max_participants": 15,
+        "participants": []
     }
 }
 
