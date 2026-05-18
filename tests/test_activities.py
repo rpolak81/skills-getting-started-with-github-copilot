@@ -7,6 +7,13 @@ def test_get_activities_returns_data(client):
     assert isinstance(data, dict)
     assert "Chess Club" in data
     assert "participants" in data["Chess Club"]
+    assert "Manga Maniacs" in data
+    assert data["Manga Maniacs"] == {
+        "description": "Explore the fantastic stories of the most interesting characters from Japanese Manga (graphic novels).",
+        "schedule": "Tuesdays at 7pm",
+        "max_participants": 15,
+        "participants": [],
+    }
 
 
 def test_signup_success_adds_participant(client):
